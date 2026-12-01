@@ -1,6 +1,6 @@
 {
   "name": "koy-dev",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Koy의 개발 방법론: feature(기능 개발), bugfix(버그 수정) flow와 그 step들. 프로젝트 정보와 skill은 현재 저장소에서 찾는다.",
   "author": {
     "name": "Koy"
@@ -11,6 +11,7 @@
     "step",
     "scope",
     "build",
+    "review",
     "verify",
     "debug",
     "close"
@@ -22,6 +23,7 @@
     "./skills/steps/spec",
     "./skills/steps/split",
     "./skills/steps/build",
+    "./skills/steps/review",
     "./skills/steps/verify",
     "./skills/steps/debug",
     "./skills/steps/retro",

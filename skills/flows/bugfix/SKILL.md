@@ -1,6 +1,6 @@
 ---
 name: bugfix
-description: 버그 수정. debug → build → verify를 차례로 실행한다.
+description: 버그 수정. debug → build → review → verify를 차례로 실행한다.
 argument-hint: "<증상, 재현 방법, 기대한 동작 | 이어할 scratch 폴더 경로>"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 ---
@@ -15,7 +15,8 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 
 1. debug
 2. build
-3. verify
+3. review
+4. verify
 
 ## 종료
 

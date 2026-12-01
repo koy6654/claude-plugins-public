@@ -21,8 +21,10 @@ koy-dev step을 어떻게 실행하는지에 대한 규칙이다.
 
 ### step 겹침 규칙
 
-- 겹침은 step과 저장소 skill이 같은 일을 하는 경우다. 저장소 문서(ADR 포함)에 정해진 것이 있으면 따른다.
-- 겹치는 step 대신 저장소 skill을 실행하고, 해당 skill에 대한 기록을 `tmp.md 기록 규칙`대로 쓴다.
+- 겹침은 step과 저장소의 절차가 같은 일을 하는 경우다. 저장소의 절차는 저장소 skill과, `CLAUDE.md`가 정한 팀 절차(요청을 받는 경로, 커밋 전 검증 명령 등)다. 저장소 문서(ADR 포함)에 정해진 것이 있으면 따른다.
+- 팀 절차가 koy-dev보다 먼저다. 겹치는 step 대신 저장소의 절차를 실행하고, 그 기록을 `tmp.md 기록 규칙`대로 쓴다.
+  - 예: `CLAUDE.md`가 커밋 전 검증 명령을 정했으면 review 대신 그것을 실행한다
+- 겹치는지 애매하면 step을 실행하기 전에 묻는다.
 
 ## flow 규칙
 
@@ -30,11 +32,12 @@ koy-dev flow를 어떻게 실행하는지에 대한 규칙이다.
 
 ### flow 실행 규칙
 
+- flow를 시작하기 전에 작업할 저장소와 작업 루트의 `CLAUDE.md`를 읽고, `step 겹침 규칙`의 팀 절차가 있는지 본다. 있으면 어느 step을 무엇으로 바꾸는지 첫 보고에 적는다.
 - flow는 `.claude/koy-dev.md`에 그 flow 섹션이 있으면 그 순서대로 실행한다. 없으면 flow의 `step 순서`를 따른다.
 - 저장소 skill도 끝나면 `<skill 이름>.tmp.md`를 남긴다.
 - 인자가 scratch 폴더 경로면 그 폴더에서 순서 중 기록이 없는 첫 step부터 실행한다. 아니면 새 scratch로 처음부터 실행한다.
 - step마다 `${CLAUDE_PLUGIN_ROOT}/skills/steps/<step>/SKILL.md`를 읽고 따른다. 같은 세션이므로 모든 step이 이 scratch 폴더를 쓴다.
-- step이 멈추거나 verify가 ❌면 flow도 멈춘다.
+- step이 멈추거나 review나 verify가 ❌면 flow도 멈춘다.
 - step을 시작할 때마다 진행 줄을 마지막에 출력한다. 현재 step은 굵게 쓴다. ticket마다 반복하는 step은 아래에 들여써 ticket마다 한 줄씩 쓴다.
 
 진행 줄 예시:
@@ -44,8 +47,8 @@ koy-dev flow를 어떻게 실행하는지에 대한 규칙이다.
 **koy-dev 진행상황**
 
 - [feature] scope → spec → split
-  - (01 <ticket 제목>) build → verify
-  - (02 <ticket 제목>) **build** → verify
+  - (01 <ticket 제목>) build → review → verify
+  - (02 <ticket 제목>) **build** → review → verify
 ```
 
 ## scratch 규칙

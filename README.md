@@ -11,30 +11,35 @@ claude plugin install koy-dev@koy-public
 
 새 버전은 `claude plugin update koy-dev@koy-public`로 받는다.
 
+## 필요 조건
+
+- Node 20+: verify의 브라우저 QA에 필요하다.
+
 ## skill
 
 주로 flow 단위로 실행한다. 개별 step 사용도 가능하다.
 
 | 구분 | 명령어             | 하는 일                                                                |
 | ---- | ------------------ | ---------------------------------------------------------------------- |
-| flow | `/koy-dev:feature` | 기능 개발과 초기 구축: scope → spec → split, ticket마다 build → verify |
-| flow | `/koy-dev:bugfix`  | 버그 수정: debug → build → verify                                      |
+| flow | `/koy-dev:feature` | 기능 개발과 초기 구축: scope → spec → split, ticket마다 build → review → verify |
+| flow | `/koy-dev:bugfix`  | 버그 수정: debug → build → review → verify                             |
 | step | `/koy-dev:scope`   | 요구사항 정리                                                          |
 | step | `/koy-dev:spec`    | 구현 명세                                                              |
 | step | `/koy-dev:split`   | 새 컨텍스트 하나에 끝나는 ticket으로 나누기                            |
 | step | `/koy-dev:build`   | 승인된 계획대로 구현                                                   |
-| step | `/koy-dev:verify`  | 커밋 전 검증                                                           |
+| step | `/koy-dev:review`  | 코드를 읽어 규칙·요구사항 검토                                         |
+| step | `/koy-dev:verify`  | 실행해서 검증 (테스트, 브라우저 QA)                                    |
 | step | `/koy-dev:debug`   | 버그 원인 분석                                                         |
 | step | `/koy-dev:retro`   | 회고                                                                   |
 | step | `/koy-dev:close`   | 커밋한 뒤 저장소 반영, ADR, scratch 정리                               |
 
 ### feature
 
-scope → spec → split → build → verify
+scope → spec → split → build → review → verify
 
 ### bugfix
 
-debug → build → verify
+debug → build → review → verify
 
 ## 무엇을 쓸까
 
