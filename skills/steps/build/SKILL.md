@@ -83,6 +83,21 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 - **spec.tmp.md나 debug.tmp.md에 정해진 테스트를 먼저 쓴다.** 그 테스트가 실패하는 것을 본 뒤 구현한다.
 - **줄이지 않는다.** 입력 검증, 권한 검증, 에러 처리, spec.tmp.md나 debug.tmp.md에 정해진 테스트, CLAUDE.md가 명시한 규칙은 최소 구현 순서를 따르더라도 줄이지 않는다.
 - **명세와 다르게 가야 하면 멈추고 보고한다.** 승인된 계획이나 명세대로 할 수 없으면 다르게 만들지 않고, 무엇이 왜 안 되는지 보고한다.
+- **사람이 읽기 쉬운 코드를 쓴다.** 짧은 코드보다 위에서 아래로 한 번 읽으면 흐름이 보이는 코드를 쓴다.
+- **코드가 곧 설명서다. 주석을 쓰지 않는다.** 설명이 필요하면 주석 대신 변수·함수·파일 이름과 구조로 드러낸다.
+- **이름은 그 값이 실제로 무엇인지로 짓는다.** 라이브러리·프레임워크·도메인에 이미 있는 용어(`pool`, `connection`, `user`)를 쓴다. 어디에도 없는 단어나 `executor`, `handler`, `manager`, `data`처럼 무엇인지 드러나지 않는 추상어는 기본적으로 쓰지 않는다. 기존 용어로 표현할 수 없어 새 단어가 꼭 필요하면, 쓰기 전에 후보와 이유를 사용자에게 묻는다.
+- **돌려주는 값은 한 곳에 모은다.** 조건에 따라 돌려줄 값이 달라지면, 기본값을 변수에 먼저 정하고 예외일 때만 바꾼 뒤 마지막에 한 번만 돌려준다. 돌려주는 값을 조건 갈래마다 나눠 return 하지 않는다. 에러로 끝나는 갈래(throw)는 예외다.
+
+  ```ts
+  let executor: Pool | PoolClient = this.pool;
+
+  const transaction = this.transactionContext.getStore();
+  if (transaction != null) {
+      executor = transaction.client;
+  }
+
+  return executor;
+  ```
 
 ### 4. 검증
 
