@@ -1,6 +1,6 @@
 ---
 name: build
-description: 요청 설명·ticket 파일·scratch 폴더 경로를 받아 승인된 계획에 있는 것만 구현하고, 실제 동작으로 증명한다.
+description: 요청 설명·ticket 파일·scratch 폴더 경로를 받아 승인된 계획에 있는 것만 구현하고, 실제 동작으로 증명한다. ticket이나 정해진 요구사항을 계획 승인을 거쳐 구현할 때 사용.
 argument-hint: "<요청 설명 | ticket 파일 경로 | scratch 폴더 경로 (같은 세션이면 생략)>"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 ---
@@ -15,11 +15,11 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 
 ## 실행
 
-### 0. 규칙 읽기
+### 1. 규칙 읽기
 
 저장소의 `CLAUDE.md`와 이번 작업에 해당하는 규칙·컨벤션 문서를 직접 다시 읽는다. 기억이나 요약에 기대지 않는다.
 
-### 1. 준비
+### 2. 준비
 
 1. 아래 입력을 우선순위에 맞게 모두 읽는다. 내용이 서로 다르면 우선순위가 위에 있는 것을 따른다. 입력이 없거나, 다 읽고도 무엇을 어떻게 만들지 알 수 없으면 묻는다.
    - 입력으로 주어진 ticket 파일
@@ -27,7 +27,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
    - scratch 폴더의 scope.tmp.md
    - scratch 폴더의 debug.tmp.md
    - 입력으로 주어진 요청 설명
-2. **ticket이 없으면 만든다.** (build 기록이 여러 곳에 흩어지지 않고 ticket 파일 한 곳에 모이도록) split의 ticket 양식에 맞춘 ticket 하나를 `<scratch 폴더>/tickets/`에 만든다.
+2. **ticket이 없으면 만든다.** (build 기록이 여러 곳에 흩어지지 않고 ticket 파일 한 곳에 모이도록) `${CLAUDE_PLUGIN_ROOT}/skills/steps/split/SKILL.md`의 `ticket 파일 쓰기` 양식에 맞춘 ticket 하나를 `<scratch 폴더>/tickets/`에 만든다.
 3. 바꿀 코드와 그 호출부를 확인한다. 비슷한 기존 코드가 어떻게 되어 있는지 본다.
 4. **도메인 모델을 먼저 정한다.**
    - 도메인 모델은 코드 안에서 다루는 대상과 그 상태를 표현하는 구조다.
@@ -40,7 +40,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
    - 검증 명령어를 실행하고, 원래부터 실패하던 항목을 ticket 파일의 `기준 상태`에 적는다.
    - build를 다시 실행해도 ticket 파일의 `기준 상태`는 새로 적지 않는다.
 
-### 2. 계획과 승인
+### 3. 계획과 승인
 
 `준비`에서 읽은 입력으로 아래 변경 계획을 세우고 승인받는다. 승인 전에는 코드를 바꾸지 않는다.
 
@@ -68,7 +68,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 <입력에 정해진 검증 방법. 없으면 이번에 정한 확인 시나리오>
 ```
 
-### 3. 구현
+### 4. 구현
 
 아래 **최소 구현 순서**를 따른다. 위에서 해결되면 아래로 내려가지 않는다.
 
@@ -83,12 +83,27 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 - **spec.tmp.md나 debug.tmp.md에 정해진 테스트를 먼저 쓴다.** 그 테스트가 실패하는 것을 본 뒤 구현한다.
 - **줄이지 않는다.** 입력 검증, 권한 검증, 에러 처리, spec.tmp.md나 debug.tmp.md에 정해진 테스트, CLAUDE.md가 명시한 규칙은 최소 구현 순서를 따르더라도 줄이지 않는다.
 - **명세와 다르게 가야 하면 멈추고 보고한다.** 승인된 계획이나 명세대로 할 수 없으면 다르게 만들지 않고, 무엇이 왜 안 되는지 보고한다.
+- **사람이 읽기 쉬운 코드를 쓴다.** 짧은 코드보다 위에서 아래로 한 번 읽으면 흐름이 보이는 코드를 쓴다.
+- **코드가 곧 설명서다. 주석을 쓰지 않는다.** 설명이 필요하면 주석 대신 변수·함수·파일 이름과 구조로 드러낸다.
+- **이름은 그 값이 실제로 무엇인지로 짓는다.** 라이브러리·프레임워크·도메인에 이미 있는 용어(`pool`, `connection`, `user`)를 쓴다. 어디에도 없는 단어나 `executor`, `handler`, `manager`, `data`처럼 무엇인지 드러나지 않는 추상어는 기본적으로 쓰지 않는다. 기존 용어로 표현할 수 없어 새 단어가 꼭 필요하면, 쓰기 전에 후보와 이유를 사용자에게 묻는다.
+- **돌려주는 값은 한 곳에 모은다.** 조건에 따라 돌려줄 값이 달라지면, 기본값을 변수에 먼저 정하고 예외일 때만 바꾼 뒤 마지막에 한 번만 돌려준다. 돌려주는 값을 조건 갈래마다 나눠 return 하지 않는다. 에러로 끝나는 갈래(throw)는 예외다.
 
-### 4. 검증
+  ```ts
+  let connection: Pool | PoolClient = this.pool;
 
-verify step의 `검증 명령어`와 `실제 동작 확인`대로 검증한다. 브라우저 QA는 verify가 하므로 여기서는 하지 않는다. 새로 생긴 실패는 고친다.
+  const transaction = this.transactionContext.getStore();
+  if (transaction != null) {
+      connection = transaction.client;
+  }
 
-### 5. 과잉 구현 점검
+  return connection;
+  ```
+
+### 5. 검증
+
+`${CLAUDE_PLUGIN_ROOT}/skills/steps/verify/SKILL.md`의 `검증 명령어`와 `실제 동작 확인`대로 검증한다. 브라우저 QA는 verify가 하므로 여기서는 하지 않는다. 새로 생긴 실패는 고친다.
+
+### 6. 과잉 구현 점검
 
 이번에 바꾼 것만 다시 보고 다음을 찾는다.
 
@@ -99,10 +114,10 @@ verify step의 `검증 명령어`와 `실제 동작 확인`대로 검증한다. 
 
 발견한 것은 고치지 않고 `과잉 구현 후보`로 모은다. 사용자가 반영을 요청하면 반영하고 `검증` 단계를 다시 돈다.
 
-### 6. 기록 쓰기
+### 7. 기록 쓰기
 
-`tmp.md 기록 규칙`대로 ticket 파일에 build 기록을 마저 쓰고, build 단계에서 한 일과 결과를 단계마다 덧붙인다.
+`tmp.md 기록 규칙`대로 ticket 파일에 `## build 결과`를 쓰고, build 단계에서 한 일과 결과를 단계마다 덧붙인다.
 
-### 7. 종료
+### 8. 종료
 
-ticket 파일 경로와 build 기록을 간결하고 이해하기 쉽게 보고하고 멈춘다.
+ticket 파일 경로와 build 기록을 간결하고 이해하기 쉽게 보고한다.

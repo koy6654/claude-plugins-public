@@ -2,6 +2,7 @@
 name: bugfix
 description: 버그 수정. debug → build → review → verify를 차례로 실행한다.
 argument-hint: "<증상, 재현 방법, 기대한 동작 | 이어할 scratch 폴더 경로>"
+disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 ---
 
@@ -17,6 +18,8 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 2. build
 3. review
 4. verify
+
+review와 verify에는 build가 만든 ticket 파일을 넘긴다.
 
 ## 종료
 

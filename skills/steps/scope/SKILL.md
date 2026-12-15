@@ -1,6 +1,6 @@
 ---
 name: scope
-description: 모호한 요청을 design tree로 그려 라운드마다 질문하고, 공통 이해에 이르면 요구사항을 기록으로 남긴다.
+description: 모호한 요청을 design tree로 그려 라운드마다 질문하고, 공통 이해에 이르면 요구사항을 기록으로 남긴다. 요청이 모호하거나 구현 전에 요구사항을 정리해야 할 때 사용.
 argument-hint: "<기획서 경로·링크 또는 요청 설명>"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 ---
@@ -51,4 +51,4 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 ### 3. 종료
 
-기록 경로와 결정 요약을 간결하고 이해하기 쉽게 보고하고 멈춘다.
+기록 경로와 결정 요약을 간결하고 이해하기 쉽게 보고한다.

@@ -1,6 +1,6 @@
 ---
 name: debug
-description: 버그와 성능 저하의 원인을 찾는다. 실패하는 확인 루프를 먼저 만들고, 재현 케이스 확정, 가설 세우기와 확인을 거쳐 원인과 회귀 테스트 지점을 남긴다.
+description: 버그와 성능 저하의 원인을 찾는다. 실패하는 확인 루프를 먼저 만들고, 재현 케이스 확정, 가설 세우기와 확인을 거쳐 원인과 회귀 테스트 지점을 남긴다. 버그, 오류, 성능 저하의 원인을 모를 때 사용.
 argument-hint: "<증상, 재현 방법, 기대한 동작>"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 ---
@@ -100,4 +100,4 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 
 ### 10. 종료
 
-debug.tmp.md 경로와 원인을 간결하고 이해하기 쉽게 보고하고 멈춘다.
+debug.tmp.md 경로와 원인을 간결하고 이해하기 쉽게 보고한다.

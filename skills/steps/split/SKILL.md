@@ -1,6 +1,6 @@
 ---
 name: split
-description: spec.tmp.md를 새 컨텍스트 하나에 끝나는 ticket으로 나누고, ticket마다 선행 ticket을 적은 파일을 만든다.
+description: spec.tmp.md를 새 컨텍스트 하나에 끝나는 ticket으로 나누고, ticket마다 선행 ticket을 적은 파일을 만든다. spec 기록이 있고 작업이 커서 나눠야 할 때 사용.
 argument-hint: "[scratch 폴더 경로 (같은 세션이면 생략)]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 ---
@@ -63,4 +63,4 @@ ticket을 나눌 때 다음을 지킨다.
 
 ### 5. 종료
 
-split.tmp.md 경로와 내용을 간결하고 이해하기 쉽게 보고하고 멈춘다.
+split.tmp.md 경로와 내용을 간결하고 이해하기 쉽게 보고한다.

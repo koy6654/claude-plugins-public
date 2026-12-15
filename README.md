@@ -30,12 +30,13 @@ claude plugin install koy-dev@koy-public
 | step | `/koy-dev:review`  | 코드를 읽어 규칙·요구사항 검토                                         |
 | step | `/koy-dev:verify`  | 실행해서 검증 (테스트, 브라우저 QA)                                    |
 | step | `/koy-dev:debug`   | 버그 원인 분석                                                         |
-| step | `/koy-dev:retro`   | 회고                                                                   |
 | step | `/koy-dev:close`   | 커밋한 뒤 저장소 반영, ADR, scratch 정리                               |
 
 ### feature
 
-scope → spec → split → build → review → verify
+scope → spec → split → (ticket마다 build → review → verify → 커밋) → 전체 review → verify
+
+ticket이 통과할 때마다 자동으로 커밋한다. push는 하지 않는다. 커밋되지 않은 변경이 있으면 시작하지 않는다.
 
 ### bugfix
 
@@ -47,7 +48,7 @@ debug → build → review → verify
 
 기능 개발: /koy-dev:feature <요청>
 버그 수정: /koy-dev:bugfix <증상>
-커밋한 뒤: /koy-dev:retro → /koy-dev:close
+커밋한 뒤: /koy-dev:close
 
 ```
 

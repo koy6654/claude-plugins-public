@@ -5,6 +5,7 @@
   "author": {
     "name": "Koy"
   },
+  "license": "MIT",
   "keywords": [
     "workflow",
     "flow",
@@ -26,7 +27,6 @@
     "./skills/steps/review",
     "./skills/steps/verify",
     "./skills/steps/debug",
-    "./skills/steps/retro",
     "./skills/steps/close"
   ]
 }

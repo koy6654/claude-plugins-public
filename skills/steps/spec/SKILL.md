@@ -1,6 +1,6 @@
 ---
 name: spec
-description: scope.tmp.md의 `결정`을 코드와 설계 근거자료에 대조해 어떻게 만들지 정하고, 구현 명세를 남긴다.
+description: scope.tmp.md의 `결정`을 코드와 설계 근거자료에 대조해 어떻게 만들지 정하고, 구현 명세를 남긴다. scope 기록이 있고 구현 방법을 정해야 할 때 사용.
 argument-hint: "[scratch 폴더 경로 (같은 세션이면 생략)]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 ---
@@ -76,7 +76,7 @@ scope.tmp.md의 `결정`이 닿는 영역과 가장 비슷한 기존 기능 후�
 ### 5. 남은 결정 처리
 
 코드와 설계 근거자료로 정할 수 없는 판단, scope.tmp.md의 `남은 것` 중 결정, 검증 방법의 테스트 지점을 사용자에게 묻는다.
-scope와 같은 라운드 형식으로 묻는다. 답을 명세에 반영한다.
+`${CLAUDE_PLUGIN_ROOT}/skills/steps/scope/SKILL.md`의 `라운드`와 같은 형식으로 묻는다. 답을 명세에 반영한다.
 
 ### 6. 기록 쓰기
 
@@ -93,4 +93,4 @@ subagent의 결과는 고치거나 요약하지 않고 spec.tmp.md 끝에 `리�
 
 ### 8. 종료
 
-기록 경로와 구현 명세 요약을 간결하고 이해하기 쉽게 보고하고 멈춘다.
+기록 경로와 구현 명세 요약을 간결하고 이해하기 쉽게 보고한다.

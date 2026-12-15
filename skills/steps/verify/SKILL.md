@@ -1,8 +1,8 @@
 ---
 name: verify
-description: 만든 것을 실제로 실행해 동작을 증명한다. 검증 명령어를 돌리고, 화면이 있으면 playwright-cli로 QA 시나리오를 브라우저에서 실행한다. ticket 파일을 받으면 그 ticket만, scratch 폴더를 받으면 기능 전체를 본다. 고치지 않고 보고만 한다.
+description: 만든 것을 실제로 실행해 동작을 증명한다. 검증 명령어를 돌리고, 화면이 있으면 playwright-cli로 QA 시나리오를 브라우저에서 실행한다. ticket 파일을 받으면 그 ticket만, scratch 폴더를 받으면 기능 전체를 본다. 고치지 않고 보고만 한다. 커밋 전에 테스트나 브라우저 QA로 동작을 확인할 때 사용.
 argument-hint: "[scratch 폴더 경로 또는 ticket 파일 경로 (같은 세션이면 생략)]"
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**) Bash(npx @playwright/cli@latest *) Bash(npx -y @playwright/cli@latest *)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**) Bash(npx @playwright/cli@0.1.27 *)
 ---
 
 # verify
@@ -23,6 +23,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**) Bash(npx @playwright/cli@l
 
 - ticket 파일의 `기준 상태`에 적힌 검증 명령어를 전부 돌린다. 적힌 것이 없으면 저장소에서 찾은 검증 명령어를 돌린다.
 - 결과를 ticket 파일의 `기준 상태`와 비교한다. 원래부터 있던 실패는 "기존"으로 이름만 적고, **새로 생긴 실패**만 이번 변경의 실패로 본다.
+- scratch 폴더를 받았고 ticket이 여러 개면, 모든 ticket의 `기준 상태`에 적힌 검증 명령어를 겹치지 않게 모아 돌린다. 명령어마다 그것이 적힌 가장 앞 번호 ticket의 `기준 상태`와 비교한다. 뒤 ticket의 기준에는 앞 ticket이 만든 실패가 섞여 있을 수 있다.
 
 ### 2. 실제 동작 확인
 
@@ -34,7 +35,7 @@ ticket 파일의 `기준 상태`에 적힌 실제 동작 확인 방법과 변경
 
 ### 3. 브라우저 QA
 
-playwright-cli로 QA 시나리오를 실제 브라우저에서 실행한다. 명령은 `npx @playwright/cli@latest <명령>`이다 (이하 `pw`).
+playwright-cli로 QA 시나리오를 실제 브라우저에서 실행한다. 명령은 `npx @playwright/cli@0.1.27 <명령>`이다 (이하 `pw`). 버전을 바꾸거나 `-y`를 붙이지 않는다. 이 형식이어야 허용된 명령으로 실행된다. 페이지에서 임의 코드를 실행하는 `eval`, `run-code`는 쓰지 않는다.
 
 - ticket 파일을 받으면 그 ticket의 `QA 시나리오`만 실행한다.
 - scratch 폴더를 받으면 spec.tmp.md의 QA 시나리오 전체와 `탐색 확인`을 실행한다.
@@ -51,17 +52,17 @@ playwright-cli로 QA 시나리오를 실제 브라우저에서 실행한다. 명
 1. `node --version`이 20 이상인지 본다. 아니면 실행하지 않고 ⚠️로 적는다.
 2. `기준 상태`의 앱 실행 명령으로 앱을 띄운다. 이미 떠 있으면 그대로 쓴다. 적힌 것이 없으면 묻는다. 운영 URL만 있으면 실행하지 않고 ⚠️로 적는다.
 3. 첫 `pw open`이 브라우저가 없다고 실패하면 `pw install-browser`를 실행한 뒤 다시 연다.
-4. 로그인이 필요한 역할마다 한 번만 로그인하고 `pw -s=<역할> state-save <scratch 폴더>/qa/auth-<역할>.json`으로 저장한다. 이후 시나리오는 `state-load`로 불러온다.
+4. 로그인이 필요한 역할마다 한 번만 로그인하고 `pw state-save <scratch 폴더>/qa/auth-<역할>.json -s=<역할>`으로 저장한다. 이후 시나리오는 `state-load`로 불러온다.
 
 **시나리오마다**
 
-1. `pw -s=<ID> open` → 필요하면 `state-load` → `goto <시작 URL>`
+1. `pw open -s=<ID>` → 필요하면 `state-load` → `goto <시작 URL>`
 2. `snapshot`으로 화면을 읽고 요소의 ref(예: `e12`)를 얻는다.
 3. `click`, `fill`, `select`, `press` 등으로 `행동`을 한다. 화면이 바뀔 때마다 다시 `snapshot`한다. ref는 snapshot마다 바뀌므로 이전 ref를 다시 쓰지 않는다.
 4. `snapshot`이나 `find <문구>`로 `보여야 할 것`이 화면에 있는지 확인한다.
 5. `console error`와 `requests`로 새 콘솔 에러와 실패한 요청을 확인한다.
 6. 실패하면 새 세션에서 한 번 더 돌린다. 결과가 다르면 **불안정**으로 적는다. `screenshot`을 `<scratch 폴더>/qa/<ID>.png`로 남긴다.
-7. `pw -s=<ID> close`
+7. `pw close -s=<ID>`
 
 **탐색 확인** (scratch 폴더를 받았을 때만)
 
@@ -75,6 +76,7 @@ playwright-cli로 QA 시나리오를 실제 브라우저에서 실행한다. 명
 
 - 모든 세션을 닫는다 (`pw close-all`). 남은 프로세스가 있으면 `pw kill-all`.
 - verify가 띄운 앱은 끈다.
+- `<scratch 폴더>/qa/auth-*.json`을 지운다. 로그인 세션이 들어 있다. 시나리오가 실패했거나 중간에 멈출 때도 지운다.
 
 ### 4. 결과 판정
 
@@ -136,4 +138,4 @@ playwright-cli로 QA 시나리오를 실제 브라우저에서 실행한다. 명
 
 ### 6. 종료
 
-verify 결과와 종합을 간결하고 이해하기 쉽게 보고하고 멈춘다.
+verify 결과와 종합을 간결하고 이해하기 쉽게 보고한다.

@@ -8,7 +8,6 @@ koy의 일부 skill은 아래 오픈소스 프로젝트의 내용을 바탕으�
 | `spec` (테스트 지점 하나 고르기, 구조가 다른 설계 대안 비교) | mattpocock/skills `skills/engineering/to-spec`, cursor/plugins `pstack/skills/architect` |
 | `split` | mattpocock/skills `skills/engineering/to-tickets` |
 | `debug` | mattpocock/skills `skills/engineering/diagnosing-bugs` |
-| `retro` | mattpocock/skills `skills/engineering/retro` |
 | `build` (실제 결과물로 증명, 도메인 모델 먼저, 작은 단위로 진행) | cursor/plugins `pstack/skills/principle-prove-it-works`, `principle-model-the-domain`, `principle-sequence-verifiable-units` |
 
 원본이 갱신되어도 koy에는 자동으로 반영되지 않는다. 필요하면 원본을 보고 손으로 반영한다.
