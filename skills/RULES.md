@@ -5,7 +5,7 @@
 - **step**: flow를 이루는 작업 단위의 skill. `skills/steps/`
 - **flow**: step들을 정해진 순서로 실행하는 skill. `skills/flows/`
 - **koy-dev.md**: 저장소에 맞게 바꾼 flow 순서를 적는 파일. 저장소의 `.claude/koy-dev.md`
-- **scratch**: 세션 하나의 기록을 모아 두는 임시 폴더. 저장소의 `.scratch/`
+- **scratch**: 작업 하나의 기록을 모아 두는 임시 폴더. 저장소의 `.scratch/`
 - **ticket**: split이 나눈 작업 하나를 적은 파일. 새 컨텍스트 하나에서 끝낼 수 있는 크기다. `<scratch 폴더>/tickets/`
 
 ## step 규칙
@@ -38,7 +38,7 @@ koy-dev flow를 어떻게 실행하는지에 대한 규칙이다.
 - flow는 `.claude/koy-dev.md`에 그 flow 섹션이 있으면 그 순서대로 실행한다. 없으면 flow의 `step 순서`를 따른다.
 - 저장소 skill도 끝나면 `<skill 이름>.tmp.md`를 남긴다.
 - 인자가 scratch 폴더 경로면 `이어하기 규칙`대로 이어서 실행한다. 아니면 새 scratch로 처음부터 실행한다.
-- step마다 `${CLAUDE_PLUGIN_ROOT}/skills/steps/<step>/SKILL.md`를 읽고 따른다. 같은 세션이므로 모든 step이 이 scratch 폴더를 쓴다.
+- step마다 `${CLAUDE_PLUGIN_ROOT}/skills/steps/<step>/SKILL.md`를 읽고 따른다. subagent에 맡기는 step은 `subagent 규칙`을 따른다. 모든 step이 같은 scratch 폴더를 쓴다.
 - step이 중단되거나 review나 verify가 ❌면 flow도 멈춘다.
 - step을 시작할 때마다 진행 줄을 마지막에 출력한다. 현재 step은 굵게 쓴다. ticket마다 반복하는 step은 아래에 들여써 ticket마다 한 줄씩 쓴다.
 
@@ -53,6 +53,16 @@ koy-dev flow를 어떻게 실행하는지에 대한 규칙이다.
   - (02 <ticket 제목>) **build** → review → verify
 ```
 
+### subagent 규칙
+
+flow가 step을 subagent에 맡기는 것은 메인 대화에 로그와 코드가 쌓이지 않게 하기 위해서다.
+
+- 메인은 맡긴 step의 `SKILL.md`를 읽지 않는다. `RULES.md`, 그 `SKILL.md`, ticket 파일, 관련 기록의 경로를 넘겨 subagent가 직접 읽게 한다.
+- ticket 진행 중에 사용자가 정하거나 바꾼 것은 바로 ticket 파일의 `결정`에 적는다. 말로만 전하지 않는다.
+- subagent는 자세한 내용을 기록에 쓰고, 메인에는 10줄 안팎으로 결과(✅/❌), ❌와 ⚠️ 항목, 사용자에게 물을 것, 기록 경로만 돌려준다. 로그, 코드, 화면 내용은 돌려주지 않는다.
+- 승인받을 변경 계획은 줄이지 않고 전부 돌려준다.
+- 메인은 돌려받은 결과로 판단한다. 부족하면 기록에서 필요한 부분만 읽는다.
+
 ### 이어하기 규칙
 
 flow의 순서대로 보면서, 아직 끝나지 않은 첫 step부터 실행한다.
@@ -65,7 +75,7 @@ flow의 순서대로 보면서, 아직 끝나지 않은 첫 step부터 실행한
 
 ## scratch 규칙
 
-- 세션 하나가 scratch 하나다. 그 세션의 결정과 진행을 scratch 폴더에 임시로 기록한다.
+- 작업 하나가 scratch 하나다. 그 작업의 결정과 진행을 scratch 폴더에 임시로 기록한다. 세션을 나눠도 같은 scratch 폴더를 이어 쓴다.
 - scratch 진행 중에는 CLAUDE.md, 저장소 문서, 용어집, ADR을 고치지 않는다. 저장소 반영, ADR, scratch 폴더 정리는 커밋한 뒤 close가 담당한다.
 
 ### scratch 폴더 규칙

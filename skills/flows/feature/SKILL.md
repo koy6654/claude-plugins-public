@@ -25,13 +25,17 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 2. spec
 3. split
 4. ticket마다 build → review → verify (아래 `ticket 진행`)
-5. review → verify를 scratch 폴더로 한 번 더 실행해 기능 전체를 확인한다
+5. **새 컨텍스트로 시작하는 subagent**에 scratch 폴더를 넘겨 review → verify를 한 번 더 실행하고 기능 전체를 확인한다
+
+## 새 세션으로 넘기기
+
+split이 끝나면 멈추고, 새 세션에서 `/koy-dev:feature <scratch 폴더 경로>`로 이어가라고 안내한다. 앞의 긴 대화를 비우고 ticket을 시작하기 위해서다. 사용자가 이 세션에서 계속하겠다고 하면 그대로 `ticket 진행`으로 간다.
 
 ## ticket 진행
 
 첫 ticket을 시작하기 전에 `git rev-parse HEAD` 값을 split.tmp.md에 `시작 커밋`으로 적는다. 커밋이 하나도 없는 저장소면 `git hash-object -t tree /dev/null` 값을 적는다. 이미 적혀 있으면 바꾸지 않는다.
 
-선행 ticket이 모두 "완료"인 ticket부터 하나씩 진행한다. subagent마다 실행할 step의 `SKILL.md` 경로, ticket 파일 경로, spec.tmp.md 경로를 넘긴다.
+선행 ticket이 모두 "완료"인 ticket부터 하나씩 진행한다. `subagent 규칙`대로 맡기고, subagent마다 ticket 파일과 spec.tmp.md 경로를 넘긴다.
 
 1. **새 컨텍스트로 시작하는 subagent**에 build의 `규칙 읽기`와 `준비`를 실행하고 변경 계획을 세우게 한다. `기준 상태`는 ticket 파일에 적고, 코드는 고치지 않는다. 물을 것이 있으면 계획과 함께 돌려받는다.
 2. 계획과 물을 것을 사용자에게 보여주고 승인받는다. 승인된 계획은 ticket 파일에 `변경 계획`으로 적는다.
