@@ -21,15 +21,13 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 
 ## step 순서
 
-1. scope
-2. spec
-3. split
+메인 세션 하나를 끝까지 유지한다. 사용자에게 묻고 결정하는 일은 메인이 하고, 조사, 구현, 검증은 subagent에 맡긴다.
+
+1. scope (코드와 문서 조사는 `조사 규칙`대로 subagent에 맡긴다)
+2. spec (코드와 문서 조사는 `조사 규칙`대로 subagent에 맡긴다)
+3. split. 끝나면 ticket 목록을 보여주고, 새 세션으로 넘기지 않고 이어서 진행한다
 4. ticket마다 build → review → verify (아래 `ticket 진행`)
 5. **새 컨텍스트로 시작하는 subagent**에 scratch 폴더를 넘겨 review → verify를 한 번 더 실행하고 기능 전체를 확인한다
-
-## 새 세션으로 넘기기
-
-split이 끝나면 멈추고, 새 세션에서 `/koy-dev:feature <scratch 폴더 경로>`로 이어가라고 안내한다. 앞의 긴 대화를 비우고 ticket을 시작하기 위해서다. 사용자가 이 세션에서 계속하겠다고 하면 그대로 `ticket 진행`으로 간다.
 
 ## ticket 진행
 

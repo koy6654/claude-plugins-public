@@ -38,7 +38,7 @@ scope → spec → split → (ticket마다 build → review → verify → 커�
 
 ticket이 통과할 때마다 자동으로 커밋한다. push는 하지 않는다. 커밋되지 않은 변경이 있으면 시작하지 않는다.
 
-split이 끝나면 멈추고, 새 세션에서 `/koy-dev:feature <scratch 폴더 경로>`로 이어가라고 안내한다. build, review, verify는 subagent가 실행한다.
+메인 세션 하나를 끝까지 유지한다. 질문과 결정은 메인이 하고, 조사, build, review, verify는 subagent가 실행한다. 세션이 끊기면 `/koy-dev:feature <scratch 폴더 경로>`로 이어간다.
 
 ### bugfix
 
